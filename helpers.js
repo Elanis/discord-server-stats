@@ -1,5 +1,5 @@
 export function getDateFromDateTime(date) {
-	if(Number.isNaN(date.getFullYear())) {
+	if (Number.isNaN(date.getFullYear())) {
 		return '?';
 	}
 
@@ -17,7 +17,7 @@ export async function getGuild(client, id) {
 export async function getTextChannelsForGuild(client, id) {
 	const guild = await getGuild(client, id);
 
-	const channels = (await guild.channels.fetch()).filter((x) => x.isTextBased());
+	const channels = (await guild.channels.fetch()).filter((x) => x?.isTextBased());
 	const threads = (await guild.channels.fetchActiveThreads()).threads.values();
 
 	return {
